@@ -1,0 +1,28 @@
+.red-hat-display {
+  font-family: "Red Hat Display", sans-serif;
+}
+
+.montserrat {
+  font-family: "Montserrat", sans-serif;
+}
+.libre-barcode-128-text-regular {
+  font-family: "Libre Barcode 128 Text", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[data-theme="Light"] {
+    --main-col: #CDC9BE;
+    --second-col: #383838;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--main-col);
+  color: var(--second-col);
+}

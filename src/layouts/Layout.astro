@@ -1,0 +1,34 @@
+---
+import "../css/styles.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro Basics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Barcode+128+Text&family=Libre+Barcode+39+Extended+Text&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nixie+One&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+  </head><body data-theme="Light">
+    <slot />
+    <footer></footer>
+  </body>
+
+  <style>
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: "Red Hat Display", sans-serif;
+      font-weight: 300;
+      font-size: 90%;
+      color: var(--second-col);
+    }
+  </style>
+</html>

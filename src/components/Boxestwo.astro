@@ -1,0 +1,144 @@
+---
+
+---
+
+<div class="main">
+  <h1 class="cap2">MY FUNDAMENTALS</h1>
+  <div class="grid">
+    <div class="pic-box one">
+      <img src="/assets/abyss-min.webp" alt="" />
+    </div>
+    <div class="pic-box two">
+      <img src="/assets/background-min.png" alt="" />
+    </div>
+    <div class="pic-box three">
+      <img src="/assets/port-site1.png" alt="" />
+    </div>
+    <div class="pic-box four">
+      <img src="/assets/port-site3.png" alt="" />
+    </div>
+    <div class="pic-box five"><img src="/assets/penguin.webp" alt="" /></div>
+    <div class="pic-box six">
+      <img src="/assets/bareen-poster2.webp" alt="" />
+    </div>
+    <div class="pic-box eight">
+      <img src="/assets/jester.webp" alt="" />
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <img src="" alt="" />
+  </div>
+</div>
+
+<style>
+  .main {
+    font-family: "Red Hat Display", sans-serif;
+    margin: 0 auto;
+    margin-top: 4rem;
+    width: 80%;
+  }
+  .main h1 {
+    text-align: center;
+    border-bottom: 1px solid var(--second-col);
+    padding: 2rem;
+    margin: 0 auto;
+  }
+  .cap2 {
+    font-weight: 500;
+  }
+  .pic-box.one {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+  .pic-box.two {
+    grid-column: 3/5;
+    grid-row: span 2;
+  }
+  .pic-box.three {
+    grid-column: 3/5;
+    grid-row: span 1;
+  }
+  .pic-box.eight {
+    grid-column: 3/5;
+    grid-row: 4/7;
+  }
+  .pic-box.six {
+    grid-column: 1/3;
+    grid-row: span 2;
+  }
+  .pic-box.seven {
+    grid-column: 1/3;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 200px);
+    gap: 10px;
+    max-width: 1150px;
+    margin: auto;
+    margin-top: 3rem;
+  }
+
+  .pic-box {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .pic-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .pic-box img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Lightbox styling */
+  #lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  #lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+  }
+
+  #lightbox:target {
+    display: flex;
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = lightbox.querySelector("img");
+
+  document.querySelectorAll(".pic-box img").forEach((img) => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;
+      lightbox.style.display = "flex";
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+</script>
